@@ -26,6 +26,11 @@ const SITE_PAGES: Record<string, string> = {
   accessibility: '/en/accessibility',
 };
 
+const bottomRowLinks = (links: EeaWebsiteAction[]): EeaWebsiteAction[] =>
+  links
+    .filter(({ id }) => !HIDDEN_LINKS.has(id))
+    .map((link) => ({ ...link, url: SITE_PAGES[link.id] ?? link.url }));
+
 @Component({
   selector: 'app-footer',
   imports: [TranslatePipe],
@@ -38,12 +43,10 @@ export class Footer {
 
   private readonly labels = translatedLabels('find.footer.links');
 
-  protected readonly footerLinks = computed(() =>
-    this.links().footer_actions.map((link) => ({ ...link, url: SITE_PAGES[link.id] ?? link.url })),
-  );
+  protected readonly footerLinks = computed(() => bottomRowLinks(this.links().footer_actions));
 
   protected readonly copyrightLinks = computed(() =>
-    this.links().copyright_actions.filter((link) => !HIDDEN_LINKS.has(link.id)),
+    bottomRowLinks(this.links().copyright_actions),
   );
 
   protected readonly contacts = computed(() => {

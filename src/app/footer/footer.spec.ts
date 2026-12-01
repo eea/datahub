@@ -109,6 +109,16 @@ describe('Footer', () => {
     expect(hrefs(fixture, 'Legal notice')).toEqual(['https://www.eea.europa.eu/en/legal-notice']);
   });
 
+  it('hides and maps the bottom row links in whichever group the EEA website sends them', () => {
+    const privacy = EEA_WEBSITE_ACTIONS.footer_actions.find(({ id }) => id === 'privacy')!;
+    const login = EEA_WEBSITE_ACTIONS.copyright_actions.find(({ id }) => id === 'login')!;
+    footer.set({ ...EEA_WEBSITE_ACTIONS, footer_actions: [login], copyright_actions: [privacy] });
+    const fixture = render();
+
+    expect(linkText(fixture, login.url)).toBeUndefined();
+    expect(hrefs(fixture, 'Privacy statement')).toEqual(['/en/privacy/']);
+  });
+
   it('gives the other links the whole row when no copyright link is left', () => {
     const row: HTMLElement = render()
       .nativeElement.querySelector('a[href="/en/privacy/"]')
