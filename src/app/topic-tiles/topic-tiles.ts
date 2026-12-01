@@ -1,11 +1,14 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { ImageTile } from '@geocat/frontend-library';
 import { TranslatePipe } from '@ngx-translate/core';
+
+import { EeaTopicsSearch } from '../eea-topics-search';
 
 interface TopicTile {
   key: string;
   url: string;
   image: string;
+  eeaTopics?: readonly string[];
 }
 
 const AT_A_GLANCE = 'https://www.eea.europa.eu/en/topics/at-a-glance';
@@ -17,17 +20,69 @@ const DATAHUB = 'https://www.eea.europa.eu/en/datahub';
  */
 const largeImage = (url: string) => `${url}/@@images/image/large`;
 
-const topic = (slug: string, key: string): TopicTile => {
+const topic = (slug: string, key: string, eeaTopics: readonly string[]): TopicTile => {
   const url = `${AT_A_GLANCE}/${slug}`;
-  return { key: `find.landing.atAGlance.topics.${key}`, url, image: largeImage(url) };
+  return { key: `find.landing.atAGlance.topics.${key}`, url, image: largeImage(url), eeaTopics };
 };
 
 const TOPIC_TILES: readonly TopicTile[] = [
-  topic('nature', 'nature'),
-  topic('health', 'health'),
-  topic('climate', 'climate'),
-  topic('economy-and-resources', 'economyAndResources'),
-  topic('sustainability', 'sustainability'),
+  topic('nature', 'nature', [
+    'Agriculture and food system',
+    'Bathing water quality',
+    'Biodiversity: state of habitats and species',
+    'Forests and forestry',
+    'Land use',
+    'Nature protection and restoration',
+    'Production and consumption',
+    'Seas and coasts',
+    'Soil',
+    'Water',
+  ]),
+  topic('health', 'health', [
+    'Air pollution',
+    'Bathing water quality',
+    'Chemicals',
+    'Climate change impacts, risks and adaptation',
+    'Environmental health impacts',
+    'Environmental inequalities',
+    'Noise',
+    'Plastics',
+    'Pollution',
+  ]),
+  topic('climate', 'climate', [
+    'Agriculture and food system',
+    'Buildings and construction',
+    'Climate change impacts, risks and adaptation',
+    'Climate change mitigation: reducing emissions',
+    'Electric vehicles',
+    'Energy',
+    'Energy efficiency',
+    'Environmental inequalities',
+    'Extreme weather: floods, droughts, heatwaves',
+    'Forests and forestry',
+    'Land use',
+    'Renewable energy',
+    'Road transport',
+    'Transport and mobility',
+  ]),
+  topic('economy-and-resources', 'economyAndResources', [
+    'Circular economy',
+    'Fisheries and aquaculture',
+    'Industry',
+    'Plastics',
+    'Production and consumption',
+    'Resource use and materials',
+    'Textiles',
+    'Waste and recycling',
+  ]),
+  topic('sustainability', 'sustainability', [
+    'Agriculture and food system',
+    'Sustainability challenges',
+    'Sustainability solutions',
+    'Sustainable finance',
+    'Transport and mobility',
+    'Urban sustainability',
+  ]),
   {
     key: 'find.landing.atAGlance.topics.copernicus',
     url: `${DATAHUB}/featured-data/copernicus-data`,
@@ -47,5 +102,11 @@ const TOPIC_TILES: readonly TopicTile[] = [
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class TopicTiles {
+  private readonly eeaTopicsSearch = inject(EeaTopicsSearch);
+
   protected readonly tiles = TOPIC_TILES;
+
+  protected open(event: MouseEvent, tile: TopicTile): void {
+    if (tile.eeaTopics) this.eeaTopicsSearch.open(event, tile.eeaTopics);
+  }
 }
