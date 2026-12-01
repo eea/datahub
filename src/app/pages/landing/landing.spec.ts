@@ -29,6 +29,14 @@ describe('Landing', () => {
     );
 
   beforeEach(async () => {
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        observe(): void {}
+        unobserve(): void {}
+        disconnect(): void {}
+      },
+    );
     getRecords.mockReset();
     getRecords.mockReturnValue(
       of(
@@ -55,6 +63,8 @@ describe('Landing', () => {
       ],
     }).compileComponents();
   });
+
+  afterEach(() => vi.unstubAllGlobals());
 
   it('counts resource types from the resourceType facet', () => {
     const fixture = TestBed.createComponent(Landing);
@@ -100,26 +110,17 @@ describe('Landing', () => {
     expect(roundedCount(count)).toBe(shown);
   });
 
-  it('shows and hides all topics as a tree', () => {
+  it('opens all topics on the A - Z tab, with Tree next to it', () => {
     const fixture = TestBed.createComponent(Landing);
     fixture.detectChanges();
     const element: HTMLElement = fixture.nativeElement;
-    const toggle = element.querySelector<HTMLButtonElement>('button[aria-controls="all-topics"]')!;
-    const tree = () => element.querySelector('#all-topics app-domain-tree');
+    const tabs = [...element.querySelectorAll('#all-topics [role="tab"]')];
 
-    expect(tree()).toBeNull();
-    expect(toggle.getAttribute('aria-expanded')).toBe('false');
-    expect(toggle.textContent?.trim()).toBe('find.landing.topics.showAll');
-
-    toggle.click();
-    fixture.detectChanges();
-    expect(tree()).not.toBeNull();
-    expect(toggle.getAttribute('aria-expanded')).toBe('true');
-    expect(toggle.textContent?.trim()).toBe('find.landing.topics.hideAll');
-
-    toggle.click();
-    fixture.detectChanges();
-    expect(tree()).toBeNull();
+    expect(tabs.map((tab) => tab.textContent?.trim())).toEqual([
+      'find.landing.topics.az',
+      'find.landing.topics.tree',
+    ]);
+    expect(tabs.map((tab) => tab.getAttribute('aria-selected'))).toEqual(['true', 'false']);
   });
 
   it.each([
