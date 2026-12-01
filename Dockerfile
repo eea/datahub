@@ -14,11 +14,14 @@ RUN npx ng build
 
 FROM nginx/nginx-unprivileged:1.30-alpine
 
-# GeoNetwork 5 API base path used by the UI, served in /config.json.
+# GeoNetwork 5 settings, see "Docker Image" in the README.
 # nginx.conf is a template: the image entrypoint runs envsubst on it at
 # startup, limited to GEONETWORK_* and NGINX_LOCAL_RESOLVERS so nginx
-# variables are left alone.
+# variables are left alone. Every GEONETWORK_* variable it uses must be
+# defined here, even if empty, or envsubst leaves it for nginx to read.
 ENV GEONETWORK_API_URL=/catalogue \
+    GEONETWORK_COLLECTION_ID=d1bd08f0-16ac-47c3-b581-2e8db715530b \
+    GEONETWORK_INTERNAL_URL="" \
     NGINX_ENTRYPOINT_LOCAL_RESOLVERS=1 \
     NGINX_ENVSUBST_FILTER="^(GEONETWORK_|NGINX_LOCAL_RESOLVERS)"
 
