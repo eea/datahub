@@ -84,12 +84,14 @@ describe('TopicTiles', () => {
     expect(searchState.setFilter).toHaveBeenCalledWith('eeaTopics', {
       included: [
         'Air pollution',
+        'Bathing water quality',
         'Chemicals',
         'Climate change impacts, risks and adaptation',
         'Environmental health impacts',
-        'Noise',
-        'Pollution',
         'Environmental inequalities',
+        'Noise',
+        'Plastics',
+        'Pollution',
       ],
       excluded: [],
     });
