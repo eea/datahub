@@ -178,6 +178,25 @@ describe('Header', () => {
     expect(menuLinks(fixture)).toEqual([]);
   });
 
+  it('closes the tablet menu when the Featured data panel opens', async () => {
+    const fixture = render();
+    await click(fixture, tabletMenuButton(fixture));
+
+    await click(fixture, featuredDataButton(fixture));
+
+    expect(tabletMenuLinks(fixture)).toEqual([]);
+  });
+
+  it('hides the Featured data panel at the tablet widths that hide its button', async () => {
+    const fixture = render();
+    await click(fixture, featuredDataButton(fixture));
+
+    expect(fixture.nativeElement.querySelector('nav').classList).toContain('md:max-lg:hidden');
+    expect(fixture.nativeElement.querySelector('#header-menu').classList).toContain(
+      'md:max-lg:hidden',
+    );
+  });
+
   it('links the search button to the search page', () => {
     const search = render().nativeElement.querySelector('a[aria-label="find.common.search"]');
 

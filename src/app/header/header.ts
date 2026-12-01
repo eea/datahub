@@ -82,6 +82,7 @@ export class Header {
   );
 
   protected toggleMenu(url: string): void {
+    this.tabletMenuOpen.set(false);
     this.openMenu.update((open) => (open === url ? null : url));
   }
 
