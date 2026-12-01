@@ -2,6 +2,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  DOCUMENT,
   ElementRef,
   inject,
   signal,
@@ -50,8 +51,10 @@ function slug(item: EeaWebsiteNavigationItem): string {
 export class Header {
   private readonly links = inject(EeaWebsiteLinks).header;
   private readonly host: ElementRef<HTMLElement> = inject(ElementRef);
+  private readonly document = inject(DOCUMENT);
   private readonly tabletMenuButton =
     viewChild.required<ElementRef<HTMLButtonElement>>('tabletMenuButton');
+  private readonly tabletMenu = viewChild<ElementRef<HTMLElement>>('tabletMenu');
 
   private readonly systemLabels = translatedLabels('find.header.informationSystems');
   private readonly navigationLabels = translatedLabels('find.header.navigation');
@@ -97,7 +100,7 @@ export class Header {
   }
 
   protected closeOnEscape(): void {
-    if (this.tabletMenuOpen()) {
+    if (this.tabletMenu()?.nativeElement.contains(this.document.activeElement)) {
       this.tabletMenuButton().nativeElement.focus();
     }
     this.closeMenus();

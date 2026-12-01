@@ -169,6 +169,18 @@ describe('Header', () => {
     expect(document.activeElement).toBe(button);
   });
 
+  it('leaves focus alone when Escape is pressed outside the tablet menu', async () => {
+    const fixture = render();
+    await click(fixture, tabletMenuButton(fixture));
+    const systemsButton = fixture.nativeElement.querySelector('button[aria-haspopup="menu"]');
+    systemsButton.focus();
+
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    fixture.detectChanges();
+
+    expect(document.activeElement).toBe(systemsButton);
+  });
+
   it('closes the Featured data panel when the tablet menu opens', async () => {
     const fixture = render();
     await click(fixture, featuredDataButton(fixture));
