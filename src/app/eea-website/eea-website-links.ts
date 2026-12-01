@@ -15,12 +15,6 @@ export interface EeaWebsiteActions {
   social_actions: EeaWebsiteAction[];
 }
 
-export const SYSTEM_STATUS: EeaWebsiteAction = {
-  id: 'status_page',
-  title: 'System status',
-  url: 'https://status.eea.europa.eu/',
-};
-
 export const EEA_WEBSITE_ACTIONS: EeaWebsiteActions = {
   contact_actions: [
     { id: 'about', title: 'About us', url: 'https://www.eea.europa.eu/en/about' },
@@ -46,7 +40,7 @@ export const EEA_WEBSITE_ACTIONS: EeaWebsiteActions = {
   ],
   copyright_actions: [
     { id: 'sitemap', title: 'Sitemap', url: 'https://www.eea.europa.eu/en/sitemap' },
-    SYSTEM_STATUS,
+    { id: 'status_page', title: 'System status', url: 'https://status.eea.europa.eu/' },
     { id: 'login', title: 'Login', url: 'https://www.eea.europa.eu/en/datahub/login' },
   ],
   social_actions: [

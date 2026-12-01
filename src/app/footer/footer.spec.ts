@@ -9,12 +9,11 @@ import {
 } from '../eea-website/eea-website-links';
 import { Footer } from './footer';
 
-const HIDDEN = ['sitemap', 'login'];
+const HIDDEN = ['sitemap', 'status_page', 'login'];
 const SITE_PAGES: Record<string, string> = {
   privacy: '/en/privacy/',
   accessibility: '/en/accessibility',
 };
-const SYSTEM_STATUS_URL = 'https://status.eea.europa.eu/';
 const isHidden = ({ id }: { id: string }) => HIDDEN.includes(id);
 const href = ({ id, url }: EeaWebsiteAction) => SITE_PAGES[id] ?? url;
 
@@ -80,7 +79,7 @@ describe('Footer', () => {
     expect(linkText(render(), jobs.url)).toBe('Jobs');
   });
 
-  it('shows the links of every group except Sitemap and Login', () => {
+  it('shows the links of every group except Sitemap, System status and Login', () => {
     const fixture = render();
 
     const missing = Object.values(EEA_WEBSITE_ACTIONS)
@@ -90,12 +89,16 @@ describe('Footer', () => {
     expect(missing).toEqual([]);
   });
 
-  it('leaves out Sitemap and Login', () => {
+  it('leaves out Sitemap, System status and Login', () => {
     const fixture = render();
     const hidden = EEA_WEBSITE_ACTIONS.copyright_actions.filter(isHidden);
 
     expect(hidden.map(({ id }) => id)).toEqual(HIDDEN);
-    expect(hidden.map(({ url }) => linkText(fixture, url))).toEqual([undefined, undefined]);
+    expect(hidden.map(({ url }) => linkText(fixture, url))).toEqual([
+      undefined,
+      undefined,
+      undefined,
+    ]);
   });
 
   it("points Privacy statement and Accessibility at this site's own pages", () => {
@@ -106,13 +109,31 @@ describe('Footer', () => {
     expect(hrefs(fixture, 'Legal notice')).toEqual(['https://www.eea.europa.eu/en/legal-notice']);
   });
 
-  it.each([
-    ['lists it', EEA_WEBSITE_ACTIONS.copyright_actions],
-    ['leaves it out', EEA_WEBSITE_ACTIONS.copyright_actions.filter(isHidden)],
-  ])('shows System status once when the EEA website %s', (_case, copyright_actions) => {
-    footer.set({ ...EEA_WEBSITE_ACTIONS, copyright_actions });
+  it('gives the other links the whole row when no copyright link is left', () => {
+    const row: HTMLElement = render()
+      .nativeElement.querySelector('a[href="/en/privacy/"]')
+      .closest('ul').parentElement;
 
-    expect(hrefs(render(), 'System status')).toEqual([SYSTEM_STATUS_URL]);
+    expect(row.querySelectorAll('ul').length).toBe(1);
+    expect(row.classList).not.toContain('md:grid-cols-2');
+  });
+
+  it('puts a copyright link the EEA website adds later in a second column', () => {
+    const cookies = {
+      id: 'cookies',
+      title: 'Cookies',
+      url: 'https://www.eea.europa.eu/en/cookies',
+    };
+    footer.set({
+      ...EEA_WEBSITE_ACTIONS,
+      copyright_actions: [...EEA_WEBSITE_ACTIONS.copyright_actions, cookies],
+    });
+    const row: HTMLElement = render()
+      .nativeElement.querySelector(`a[href="${cookies.url}"]`)
+      .closest('ul').parentElement;
+
+    expect(row.querySelectorAll('ul').length).toBe(2);
+    expect(row.classList).toContain('md:grid-cols-2');
   });
 
   it('shows every social link as an icon with its name for screen readers', () => {
