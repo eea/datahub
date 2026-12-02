@@ -14,20 +14,19 @@ import { provideTranslateService } from '@ngx-translate/core';
 import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
 import { provideOptimus } from '@openng/optimus-ui/config';
 
-import { environment } from '../environments/environment';
 import { routes } from './app.routes';
 import AppTheme from './app.theme';
 import { SEARCH_FILTERS_LIST } from './search-filters';
 import { SEARCH_SORT_OPTIONS_LIST } from './search-sort-options';
 
-export const appConfig = (geonetworkApiUrl: string): ApplicationConfig => ({
+export const appConfig = (geonetworkApiUrl: string, collectionId: string): ApplicationConfig => ({
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
     provideAnimationsAsync(),
     provideHttpClient(withXhr()),
     provideApi(geonetworkApiUrl),
-    { provide: COLLECTION_ID, useValue: environment.collectionId },
+    { provide: COLLECTION_ID, useValue: collectionId },
     { provide: SEARCH_SCOPE, useValue: { resourceType: ['series'] } },
     { provide: SEARCH_FILTERS, useValue: SEARCH_FILTERS_LIST },
     { provide: SEARCH_SORT_OPTIONS, useValue: SEARCH_SORT_OPTIONS_LIST },

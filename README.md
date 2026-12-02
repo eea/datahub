@@ -95,7 +95,7 @@ export const environment = {
 
 Additional environment files (`environment.prod.ts`) are selected through the `production`, build configurations in `angular.json`.
 
-The production build uses `/catalogue`, the GeoNetwork 5 context path in the `sdi-catalogue` Helm chart. At startup the app first reads `config.json`, served by the Docker image, and only falls back to the environment file when it is missing, for example with `ng serve`.
+The production build uses `/catalogue`, the GeoNetwork 5 context path in the `sdi-catalogue` Helm chart. At startup the app first reads `geonetworkApiUrl` and `collectionId` from `config.json`, served by the Docker image, and only falls back to the environment file when it is missing, for example with `ng serve`.
 
 ## EEA Website Content
 
@@ -116,15 +116,19 @@ docker run --rm -p 8080:8080 eea-datahub
 
 The token is passed as a BuildKit secret, taken from `GITHUB_PACKAGES_AUTH_TOKEN` in your environment (see [GeoCat packages](#geocat-packages)), so it is not stored in the image or the build cache.
 
-The container is configured with environment variables, served to the app in `/config.json`:
+The container is configured with environment variables:
 
-| Variable             | Default      | Description                                                      |
-| -------------------- | ------------ | ---------------------------------------------------------------- |
-| `GEONETWORK_API_URL` | `/catalogue` | GeoNetwork 5 base path or URL used by the UI to call its API     |
+| Variable                   | Default                                | Description                                                                                                                                 |
+| -------------------------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `GEONETWORK_API_URL`       | `/catalogue`                           | GeoNetwork 5 base path or URL used by the UI to call its API, served in `/config.json`                                                      |
+| `GEONETWORK_COLLECTION_ID` | `d1bd08f0-16ac-47c3-b581-2e8db715530b` | OGC API - Records collection used by the UI and the sitemap, served in `/config.json`                                                       |
+| `GEONETWORK_INTERNAL_URL`  | empty                                  | GeoNetwork 5 base URL that nginx can reach, e.g. `http://gn5.<namespace>.svc.cluster.local:8080/catalogue`. Use a fully qualified host name |
 
 ```sh
 docker run --rm -p 8080:8080 -e GEONETWORK_API_URL=/geonetwork eea-datahub
 ```
+
+`/sitemap.xml` lists the series records of the collection, from the GeoNetwork OGC API - Records `f=sitemap` output. When `GEONETWORK_INTERNAL_URL` is set, nginx proxies it and answers with a 200, as search engines expect. When it is empty, it redirects to the same URL under `GEONETWORK_API_URL`.
 
 Jenkins builds and pushes `eeacms/eea-datahub` on every branch push (see `Jenkinsfile`). Images from `main` are tagged with the first 8 characters of the commit, and other branches with `<branch>-<commit>`. The token comes from the `eea-datahub-github-packages-token` Jenkins credential.
 

@@ -5,6 +5,7 @@ import { environment } from './environments/environment';
 
 interface RuntimeConfig {
   geonetworkApiUrl?: string;
+  collectionId?: string;
 }
 
 // The Docker image serves config.json from its environment variables (see
@@ -13,6 +14,12 @@ fetch('config.json')
   .then((response) => (response.ok ? response.json() : {}))
   .catch(() => ({}))
   .then((config: RuntimeConfig) =>
-    bootstrapApplication(App, appConfig(config.geonetworkApiUrl || environment.geonetworkApiUrl)),
+    bootstrapApplication(
+      App,
+      appConfig(
+        config.geonetworkApiUrl || environment.geonetworkApiUrl,
+        config.collectionId || environment.collectionId,
+      ),
+    ),
   )
   .catch((err) => console.error(err));
