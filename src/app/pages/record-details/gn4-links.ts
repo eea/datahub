@@ -8,3 +8,6 @@ export const catalogueRecordUrl = (basePath: string, id: string): string =>
 
 export const attachmentsUrl = (basePath: string, id: string): string =>
   `${basePath}/${DEFAULT_SPACE}/api/records/${id}/attachments`;
+
+export const jsonLdUrl = (basePath: string, id: string): string =>
+  `${basePath}/${DEFAULT_SPACE}/api/records/${id}/formatters/jsonld`;
