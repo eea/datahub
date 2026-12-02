@@ -99,9 +99,9 @@ The production build uses `/catalogue`, the GeoNetwork 5 context path in the `sd
 
 ## EEA Website Content
 
-The header and the footer read their content from the EEA website: the header navigation from `https://www.eea.europa.eu/++api++/en/datahub/@navigation` and the footer from `.../datahub/@actions`. The EEA website doesn't let other sites call it from the browser, so the app calls `/eea-website/` on its own host instead. `proxy.config.js` forwards it during development and nginx does it in the Docker image, where answers are cached for an hour. When the EEA website can't be reached the header and footer show the copy of the links in `src/app/eea-website/eea-website-links.ts`.
+The header navigation and the footer links are lists kept in `src/app/eea-website/eea-website-links.ts`. They copy the EEA Datahub's links from `https://www.eea.europa.eu/++api++/en/datahub/@navigation` and `.../datahub/@actions`, and the app never calls the EEA website for them. When EEA changes those links, update the lists.
 
-The labels come from the `find.header.navigation` and `find.footer.links` translations, keyed by the page name or link id. A link the EEA website adds later shows its English name until it gets a translation. The header leaves out the EEA Datahub About page, which EEA asked to drop.
+The labels come from the `find.header.navigation` and `find.footer.links` translations, keyed by the page name or link id. A link added to the lists shows its English name until it gets a translation. The header leaves out the EEA Datahub About page, which EEA asked to drop.
 
 The landing page's At a glance tiles are a fixed list in `src/app/topic-tiles/topic-tiles.ts`. The five topic tiles open the Datahub results for their EEA topics, and Copernicus and Statistical data open the EEA Datahub's featured data pages. The tiles show the images of the matching EEA website pages, and their labels come from the `find.landing.atAGlance.topics` translations.
 

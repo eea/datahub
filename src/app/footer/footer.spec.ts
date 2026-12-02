@@ -55,7 +55,7 @@ describe('Footer', () => {
     expect(linkText(render(), twitter.url)).toBe('X');
   });
 
-  it('labels a link the app does not bundle once it has a translation', () => {
+  it('labels a link added to the footer once it has a translation', () => {
     const translate = TestBed.inject(TranslateService);
     translate.setTranslation('en', { find: { footer: { links: { jobs: 'Vacancies' } } } });
     translate.use('en');
@@ -109,7 +109,7 @@ describe('Footer', () => {
     expect(hrefs(fixture, 'Legal notice')).toEqual(['https://www.eea.europa.eu/en/legal-notice']);
   });
 
-  it('hides and maps the bottom row links in whichever group the EEA website sends them', () => {
+  it('hides and maps the bottom row links in whichever group lists them', () => {
     const privacy = EEA_WEBSITE_ACTIONS.footer_actions.find(({ id }) => id === 'privacy')!;
     const login = EEA_WEBSITE_ACTIONS.copyright_actions.find(({ id }) => id === 'login')!;
     footer.set({ ...EEA_WEBSITE_ACTIONS, footer_actions: [login], copyright_actions: [privacy] });
@@ -128,7 +128,7 @@ describe('Footer', () => {
     expect(row.classList).not.toContain('md:grid-cols-2');
   });
 
-  it('puts a copyright link the EEA website adds later in a second column', () => {
+  it('puts a copyright link added later in a second column', () => {
     const cookies = {
       id: 'cookies',
       title: 'Cookies',
