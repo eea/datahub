@@ -86,7 +86,7 @@ describe('Header', () => {
     expect(navigationTexts(render())).toEqual(['Our featured data', 'Our data policy', 'News']);
   });
 
-  it('labels a page the app does not bundle once it has a translation', () => {
+  it('labels a page added to the navigation once it has a translation', () => {
     TestBed.inject(TranslateService).setTranslation(
       'en',
       { find: { header: { navigation: { news: 'Our news' } } } },

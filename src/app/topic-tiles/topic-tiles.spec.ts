@@ -6,7 +6,6 @@ import { provideTranslateService, TranslateService } from '@ngx-translate/core';
 import en from '../../../i18n/en.json';
 import { TopicTiles } from './topic-tiles';
 
-const AT_A_GLANCE = 'https://www.eea.europa.eu/en/topics/at-a-glance';
 const FEATURED_DATA = 'https://www.eea.europa.eu/en/datahub/featured-data';
 
 describe('TopicTiles', () => {
@@ -59,17 +58,17 @@ describe('TopicTiles', () => {
     ]);
   });
 
-  it("uses each page's stable large image scale", () => {
+  it('shows the pictures the Datahub serves itself', () => {
     const { links } = render();
 
-    expect(links.map((link) => link.querySelector('img')?.src)).toEqual([
-      `${AT_A_GLANCE}/nature/@@images/image/large`,
-      `${AT_A_GLANCE}/health/@@images/image/large`,
-      `${AT_A_GLANCE}/climate/@@images/image/large`,
-      `${AT_A_GLANCE}/economy-and-resources/@@images/image/large`,
-      `${AT_A_GLANCE}/sustainability/@@images/image/large`,
-      'https://www.eea.europa.eu/en/datahub/copernicus-2.jpg/@@images/image/large',
-      'https://www.eea.europa.eu/en/datahub/chris-liverani-dbi_my696rk-unsplash.jpg/@@images/image/large',
+    expect(links.map((link) => link.querySelector('img')?.getAttribute('src'))).toEqual([
+      'images/at-a-glance/nature.jpg',
+      'images/at-a-glance/health.jpg',
+      'images/at-a-glance/climate.jpg',
+      'images/at-a-glance/economy-and-resources.jpg',
+      'images/at-a-glance/sustainability.jpg',
+      'images/at-a-glance/copernicus-data.jpg',
+      'images/at-a-glance/statistical-data.jpg',
     ]);
   });
 
