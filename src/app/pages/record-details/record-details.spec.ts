@@ -6,11 +6,6 @@ import { COLLECTION_ID, SearchStateService } from '@geocat/frontend-library';
 import { provideTranslateService, TranslateService } from '@ngx-translate/core';
 import { BehaviorSubject, of, throwError } from 'rxjs';
 
-import {
-  EEA_WEBSITE_ACTIONS,
-  EEA_WEBSITE_NAVIGATION,
-  EeaWebsiteLinks,
-} from '../../eea-website/eea-website-links';
 import { SeriesDatasetsService } from './record-datasets/series-datasets.service';
 import { RecordDetails } from './record-details';
 
@@ -59,13 +54,6 @@ describe('RecordDetails', () => {
         { provide: SeriesDatasetsService, useValue: { datasets } },
         { provide: COLLECTION_ID, useValue: 'collection' },
         { provide: BASE_PATH, useValue: '/catalogue' },
-        {
-          provide: EeaWebsiteLinks,
-          useValue: {
-            footer: signal(EEA_WEBSITE_ACTIONS),
-            header: signal(EEA_WEBSITE_NAVIGATION),
-          },
-        },
       ],
     }).compileComponents();
 

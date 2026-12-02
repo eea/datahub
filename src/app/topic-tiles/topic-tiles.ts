@@ -14,16 +14,14 @@ interface TopicTile {
 const AT_A_GLANCE = 'https://www.eea.europa.eu/en/topics/at-a-glance';
 const DATAHUB = 'https://www.eea.europa.eu/en/datahub';
 
-/**
- * `@@images/image/large` is the stable 800px scale of an EEA website image. The hashed scale URLs
- * the API returns change whenever an editor replaces the image.
- */
-const largeImage = (url: string) => `${url}/@@images/image/large`;
+const tileImage = (name: string) => `images/at-a-glance/${name}.jpg`;
 
-const topic = (slug: string, key: string, eeaTopics: readonly string[]): TopicTile => {
-  const url = `${AT_A_GLANCE}/${slug}`;
-  return { key: `find.landing.atAGlance.topics.${key}`, url, image: largeImage(url), eeaTopics };
-};
+const topic = (slug: string, key: string, eeaTopics: readonly string[]): TopicTile => ({
+  key: `find.landing.atAGlance.topics.${key}`,
+  url: `${AT_A_GLANCE}/${slug}`,
+  image: tileImage(slug),
+  eeaTopics,
+});
 
 const TOPIC_TILES: readonly TopicTile[] = [
   topic('nature', 'nature', [
@@ -86,12 +84,12 @@ const TOPIC_TILES: readonly TopicTile[] = [
   {
     key: 'find.landing.atAGlance.topics.copernicus',
     url: `${DATAHUB}/featured-data/copernicus-data`,
-    image: largeImage(`${DATAHUB}/copernicus-2.jpg`),
+    image: tileImage('copernicus-data'),
   },
   {
     key: 'find.landing.atAGlance.topics.statisticalData',
     url: `${DATAHUB}/featured-data/statistical-data`,
-    image: largeImage(`${DATAHUB}/chris-liverani-dbi_my696rk-unsplash.jpg`),
+    image: tileImage('statistical-data'),
   },
 ];
 
