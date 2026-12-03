@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 
 import { EeaWebsiteAction, EeaWebsiteLinks } from '../eea-website/eea-website-links';
@@ -22,18 +23,20 @@ const SOCIAL_ICON_PATHS: Record<string, string> = {
 const HIDDEN_LINKS = new Set(['sitemap', 'status_page', 'login']);
 
 const SITE_PAGES: Record<string, string> = {
-  privacy: '/en/privacy/',
+  privacy: '/en/privacy',
   accessibility: '/en/accessibility',
 };
 
-const bottomRowLinks = (links: EeaWebsiteAction[]): EeaWebsiteAction[] =>
+type BottomRowLink = EeaWebsiteAction & { route?: string };
+
+const bottomRowLinks = (links: EeaWebsiteAction[]): BottomRowLink[] =>
   links
     .filter(({ id }) => !HIDDEN_LINKS.has(id))
-    .map((link) => ({ ...link, url: SITE_PAGES[link.id] ?? link.url }));
+    .map((link) => ({ ...link, route: SITE_PAGES[link.id] }));
 
 @Component({
   selector: 'app-footer',
-  imports: [TranslatePipe],
+  imports: [RouterLink, TranslatePipe],
   templateUrl: './footer.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

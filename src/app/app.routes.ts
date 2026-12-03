@@ -23,6 +23,18 @@ export const routes: Routes = [
       import('./pages/record-details/record-details').then((m) => m.RecordDetails),
   },
   {
+    path: 'en/privacy',
+    loadComponent: () =>
+      import('./pages/privacy-statement/privacy-statement').then((m) => m.PrivacyStatement),
+  },
+  {
+    path: 'en/accessibility',
+    loadComponent: () =>
+      import('./pages/accessibility-statement/accessibility-statement').then(
+        (m) => m.AccessibilityStatement,
+      ),
+  },
+  {
     path: '**',
     redirectTo: 'home',
   },

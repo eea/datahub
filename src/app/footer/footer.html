@@ -75,7 +75,11 @@
       <ul class="flex flex-wrap justify-center gap-x-6 gap-y-2">
         @for (link of footerLinks(); track link.id) {
           <li>
-            <a [href]="link.url" class="hover:underline">{{ label(link) }}</a>
+            @if (link.route) {
+              <a [routerLink]="link.route" class="hover:underline">{{ label(link) }}</a>
+            } @else {
+              <a [href]="link.url" class="hover:underline">{{ label(link) }}</a>
+            }
           </li>
         }
       </ul>
@@ -83,7 +87,11 @@
         <ul class="flex flex-wrap justify-center gap-x-6 gap-y-2">
           @for (link of copyrightLinks(); track link.id) {
             <li>
-              <a [href]="link.url" class="hover:underline">{{ label(link) }}</a>
+              @if (link.route) {
+                <a [routerLink]="link.route" class="hover:underline">{{ label(link) }}</a>
+              } @else {
+                <a [href]="link.url" class="hover:underline">{{ label(link) }}</a>
+              }
             </li>
           }
         </ul>

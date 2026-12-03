@@ -1,0 +1,19 @@
+<div class="min-h-screen bg-background">
+  <app-header />
+
+  <div class="bg-primary">
+    <div class="max-w-7xl mx-auto px-6 pt-16 pb-10">
+      <h1 class="text-h1 text-primary-contrast">{{ heading() }}</h1>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-6 pt-10 pb-20">
+    <article
+      class="max-w-210 space-y-4 [&_h2]:pt-6 [&_h2]:text-h2 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:space-y-2 [&_a]:text-primary [&_a]:underline"
+    >
+      <ng-content />
+    </article>
+  </div>
+
+  <app-footer />
+</div>
