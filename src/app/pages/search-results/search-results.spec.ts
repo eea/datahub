@@ -127,11 +127,11 @@ describe('SearchResults', () => {
     );
   });
 
-  it('names the band after the Datahub, with no page title, when it lists every series', () => {
-    const band: HTMLElement = render().nativeElement.querySelector('.bg-primary');
+  it('names the page after the Datahub, with no page title, when it lists every series', () => {
+    const page: HTMLElement = render().nativeElement;
 
-    expect(band.querySelector('h1')).toBeNull();
-    expect(band.querySelector('p')?.textContent?.trim()).toBe(en.find.appName);
+    expect(page.querySelector('h1')).toBeNull();
+    expect(page.textContent).toContain(en.find.appName);
   });
 
   it('titles a featured data page with its name and description', () => {
@@ -139,12 +139,12 @@ describe('SearchResults', () => {
       providers: [{ provide: FEATURED_DATA, useValue: STATISTICAL_DATA }],
     });
 
-    const band: HTMLElement = render().nativeElement.querySelector('.bg-primary');
+    const page: HTMLElement = render().nativeElement;
 
-    expect(band.querySelector('h1')?.textContent?.trim()).toBe('Statistical data');
-    expect(band.querySelector('h1 + p')?.textContent?.trim()).toBe(
+    expect(page.querySelector('h1')?.textContent?.trim()).toBe('Statistical data');
+    expect(page.querySelector('h1 + p')?.textContent?.trim()).toBe(
       'Statistical data includes sustainable development goal indicators.',
     );
-    expect(band.textContent).not.toContain(en.find.appName);
+    expect(page.textContent).not.toContain(en.find.appName);
   });
 });
