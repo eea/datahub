@@ -1,3 +1,4 @@
+import { ViewportScroller } from '@angular/common';
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter, RouterLink } from '@angular/router';
@@ -124,5 +125,13 @@ describe('SearchResults', () => {
     expect(backLink(fixture).textContent?.trim()).toBe(
       translations.find.searchResults.backToSearchHome,
     );
+  });
+
+  it('opens at the top, wherever the page before it was scrolled to', () => {
+    const scrollToPosition = vi.spyOn(TestBed.inject(ViewportScroller), 'scrollToPosition');
+
+    render();
+
+    expect(scrollToPosition).toHaveBeenCalledExactlyOnceWith([0, 0]);
   });
 });

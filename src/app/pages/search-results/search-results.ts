@@ -1,4 +1,6 @@
+import { ViewportScroller } from '@angular/common';
 import {
+  afterNextRender,
   ChangeDetectionStrategy,
   Component,
   computed,
@@ -49,6 +51,7 @@ export class SearchResults implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly searchService = inject(SearchService);
   private readonly searchState = inject(SearchStateService);
+  private readonly scroller = inject(ViewportScroller);
   private readonly searches = new Subject<SearchParams>();
 
   protected readonly records = signal<OgcApiRecordsRecordGeoJSONDto[]>([]);
@@ -70,6 +73,7 @@ export class SearchResults implements OnInit {
   });
 
   constructor() {
+    afterNextRender(() => this.scroller.scrollToPosition([0, 0]));
     this.searches
       .pipe(
         switchMap((params) => this.searchService.search(params)),
