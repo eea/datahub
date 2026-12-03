@@ -1,5 +1,6 @@
 import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { provideTranslateService, TranslateService } from '@ngx-translate/core';
 
 import {
@@ -11,7 +12,7 @@ import { Footer } from './footer';
 
 const HIDDEN = ['sitemap', 'status_page', 'login'];
 const SITE_PAGES: Record<string, string> = {
-  privacy: '/en/privacy/',
+  privacy: '/en/privacy',
   accessibility: '/en/accessibility',
 };
 const isHidden = ({ id }: { id: string }) => HIDDEN.includes(id);
@@ -41,7 +42,11 @@ describe('Footer', () => {
     footer.set(EEA_WEBSITE_ACTIONS);
     await TestBed.configureTestingModule({
       imports: [Footer],
-      providers: [provideTranslateService(), { provide: EeaWebsiteLinks, useValue: { footer } }],
+      providers: [
+        provideRouter([]),
+        provideTranslateService(),
+        { provide: EeaWebsiteLinks, useValue: { footer } },
+      ],
     }).compileComponents();
   });
 
@@ -104,7 +109,7 @@ describe('Footer', () => {
   it("points Privacy statement and Accessibility at this site's own pages", () => {
     const fixture = render();
 
-    expect(hrefs(fixture, 'Privacy statement')).toEqual(['/en/privacy/']);
+    expect(hrefs(fixture, 'Privacy statement')).toEqual(['/en/privacy']);
     expect(hrefs(fixture, 'Accessibility')).toEqual(['/en/accessibility']);
     expect(hrefs(fixture, 'Legal notice')).toEqual(['https://www.eea.europa.eu/en/legal-notice']);
   });
@@ -116,12 +121,12 @@ describe('Footer', () => {
     const fixture = render();
 
     expect(linkText(fixture, login.url)).toBeUndefined();
-    expect(hrefs(fixture, 'Privacy statement')).toEqual(['/en/privacy/']);
+    expect(hrefs(fixture, 'Privacy statement')).toEqual(['/en/privacy']);
   });
 
   it('gives the other links the whole row when no copyright link is left', () => {
     const row: HTMLElement = render()
-      .nativeElement.querySelector('a[href="/en/privacy/"]')
+      .nativeElement.querySelector('a[href="/en/privacy"]')
       .closest('ul').parentElement;
 
     expect(row.querySelectorAll('ul').length).toBe(1);
