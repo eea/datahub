@@ -9,6 +9,7 @@ import { NEVER, Observable, of, Subject } from 'rxjs';
 import en from '../../../../i18n/en.json';
 import fr from '../../../../i18n/fr.json';
 import nl from '../../../../i18n/nl.json';
+import { FEATURED_DATA, STATISTICAL_DATA } from '../../featured-data';
 import { SearchResults } from './search-results';
 
 describe('SearchResults', () => {
@@ -124,5 +125,26 @@ describe('SearchResults', () => {
     expect(backLink(fixture).textContent?.trim()).toBe(
       translations.find.searchResults.backToSearchHome,
     );
+  });
+
+  it('names the band after the Datahub, with no page title, when it lists every series', () => {
+    const band: HTMLElement = render().nativeElement.querySelector('.bg-primary');
+
+    expect(band.querySelector('h1')).toBeNull();
+    expect(band.querySelector('p')?.textContent?.trim()).toBe(en.find.appName);
+  });
+
+  it('titles a featured data page with its name and description', () => {
+    TestBed.configureTestingModule({
+      providers: [{ provide: FEATURED_DATA, useValue: STATISTICAL_DATA }],
+    });
+
+    const band: HTMLElement = render().nativeElement.querySelector('.bg-primary');
+
+    expect(band.querySelector('h1')?.textContent?.trim()).toBe('Statistical data');
+    expect(band.querySelector('h1 + p')?.textContent?.trim()).toBe(
+      'Statistical data includes sustainable development goal indicators.',
+    );
+    expect(band.textContent).not.toContain(en.find.appName);
   });
 });

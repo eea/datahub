@@ -6,8 +6,6 @@ import { provideTranslateService, TranslateService } from '@ngx-translate/core';
 import en from '../../../i18n/en.json';
 import { TopicTiles } from './topic-tiles';
 
-const FEATURED_DATA = 'https://www.eea.europa.eu/en/datahub/featured-data';
-
 describe('TopicTiles', () => {
   const searchState = { setQuery: vi.fn(), clearFilters: vi.fn(), setFilter: vi.fn() };
 
@@ -27,13 +25,14 @@ describe('TopicTiles', () => {
     const element: HTMLElement = fixture.nativeElement;
     const links = [...element.querySelectorAll<HTMLAnchorElement>('li a')];
     const navigate = vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+    const navigateByUrl = vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
     const click = (label: string, init: MouseEventInit = {}) => {
       const link = links.find((candidate) => candidate.textContent?.trim() === label)!;
       const event = new MouseEvent('click', { bubbles: true, cancelable: true, ...init });
       link.dispatchEvent(event);
       return event;
     };
-    return { element, links, navigate, click };
+    return { element, links, navigate, navigateByUrl, click };
   };
 
   beforeEach(() => Object.values(searchState).forEach((spy) => spy.mockReset()));
@@ -53,8 +52,8 @@ describe('TopicTiles', () => {
       ['Climate', '/search'],
       ['Economy and resources', '/search'],
       ['Sustainability', '/search'],
-      ['Copernicus', `${FEATURED_DATA}/copernicus-data`],
-      ['Statistical data', `${FEATURED_DATA}/statistical-data`],
+      ['Copernicus', '/featured-data/copernicus-data'],
+      ['Statistical data', '/featured-data/statistical-data'],
     ]);
   });
 
@@ -97,13 +96,34 @@ describe('TopicTiles', () => {
     expect(navigate).toHaveBeenCalledWith(['/search']);
   });
 
-  it('lets Copernicus and Statistical data open their own pages', () => {
-    const { click, navigate } = render();
+  it('opens the Copernicus and Statistical data pages without reloading the app', () => {
+    const { click, navigate, navigateByUrl } = render();
 
     const events = [click('Copernicus'), click('Statistical data')];
 
-    expect(events.map((event) => event.defaultPrevented)).toEqual([false, false]);
+    expect(events.map((event) => event.defaultPrevented)).toEqual([true, true]);
+    expect(navigateByUrl.mock.calls.map(([url]) => url)).toEqual([
+      '/featured-data/copernicus-data',
+      '/featured-data/statistical-data',
+    ]);
     expect(searchState.setFilter).not.toHaveBeenCalled();
     expect(navigate).not.toHaveBeenCalled();
   });
+
+  it.each<[string, MouseEventInit]>([
+    ['Ctrl', { ctrlKey: true }],
+    ['Cmd', { metaKey: true }],
+    ['Shift', { shiftKey: true }],
+    ['the middle button', { button: 1 }],
+  ])(
+    'leaves a click on Statistical data with %s, which opens a new tab or window, to the browser',
+    (_, init) => {
+      const { click, navigateByUrl } = render();
+
+      const event = click('Statistical data', init);
+
+      expect(event.defaultPrevented).toBe(false);
+      expect(navigateByUrl).not.toHaveBeenCalled();
+    },
+  );
 });

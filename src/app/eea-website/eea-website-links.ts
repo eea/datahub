@@ -1,5 +1,7 @@
 import { Injectable, signal } from '@angular/core';
 
+import { COPERNICUS_DATA, featuredDataUrl, STATISTICAL_DATA } from '../featured-data';
+
 export interface EeaWebsiteAction {
   id: string;
   title: string;
@@ -72,14 +74,8 @@ export const EEA_WEBSITE_NAVIGATION: EeaWebsiteNavigationItem[] = [
     '@id': 'https://www.eea.europa.eu/en/datahub/featured-data',
     title: 'Featured data',
     items: [
-      {
-        '@id': 'https://www.eea.europa.eu/en/datahub/featured-data/copernicus-data',
-        title: 'Copernicus data',
-      },
-      {
-        '@id': 'https://www.eea.europa.eu/en/datahub/featured-data/statistical-data',
-        title: 'Statistical data',
-      },
+      { '@id': featuredDataUrl(COPERNICUS_DATA), title: 'Copernicus data' },
+      { '@id': featuredDataUrl(STATISTICAL_DATA), title: 'Statistical data' },
     ],
   },
   { '@id': 'https://www.eea.europa.eu/en/datahub/eea-data-policy', title: 'EEA data policy' },

@@ -21,6 +21,7 @@ import { Message } from '@openng/optimus-ui/message';
 import { Subject, switchMap } from 'rxjs';
 
 import { ActiveFiltersPanel } from '../../active-filters-panel/active-filters-panel';
+import { FEATURED_DATA } from '../../featured-data';
 import { Footer } from '../../footer/footer';
 import { Header } from '../../header/header';
 import { Share } from '../../share/share';
@@ -51,6 +52,7 @@ export class SearchResults implements OnInit {
   private readonly searchState = inject(SearchStateService);
   private readonly searches = new Subject<SearchParams>();
 
+  protected readonly featuredData = inject(FEATURED_DATA, { optional: true });
   protected readonly records = signal<OgcApiRecordsRecordGeoJSONDto[]>([]);
   protected readonly total = signal(0);
   protected readonly loading = signal(false);
