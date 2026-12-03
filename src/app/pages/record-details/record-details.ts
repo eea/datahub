@@ -23,6 +23,7 @@ import { Footer } from '../../footer/footer';
 import { Header } from '../../header/header';
 import { RecordDatasets } from './record-datasets/record-datasets';
 import { RECORD_DATE_FORMAT } from './record-date-format';
+import { addRecordJsonLd } from './record-json-ld';
 import { RecordMoreInformation } from './record-more-information/record-more-information';
 
 const DESCRIPTION_PREVIEW_LENGTH = 220;
@@ -70,6 +71,7 @@ export class RecordDetails {
 
   constructor() {
     this.activatedRoute.params.subscribe((params) => this.recordUuid.set(params['uuid']));
+    addRecordJsonLd(this.recordUuid);
   }
 
   recordResource = rxResource({
