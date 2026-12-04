@@ -1,4 +1,6 @@
+import { ViewportScroller } from '@angular/common';
 import {
+  afterNextRender,
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
@@ -88,6 +90,7 @@ export class Landing implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
   private readonly recordsApi = inject(RecordsService);
   private readonly collectionId = inject(COLLECTION_ID);
+  private readonly scroller = inject(ViewportScroller);
 
   protected readonly isSignInModalOpen = signal(false);
   protected readonly signInError = signal('');
@@ -96,6 +99,10 @@ export class Landing implements OnInit {
   protected signInPassword = '';
 
   protected readonly stats = signal<{ value: string; labelKey: string }[]>([]);
+
+  constructor() {
+    afterNextRender(() => this.scroller.scrollToPosition([0, 0]));
+  }
 
   ngOnInit(): void {
     this.refreshFacets();
