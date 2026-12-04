@@ -142,7 +142,15 @@
               <ul class="pb-3 pl-6">
                 @for (child of item.items; track child.url) {
                   <li>
-                    <a [href]="child.url" class="block py-1.5 hover:underline">{{ child.label }}</a>
+                    @if (child.inApp) {
+                      <a [routerLink]="child.url" class="block py-1.5 hover:underline">
+                        {{ child.label }}
+                      </a>
+                    } @else {
+                      <a [href]="child.url" class="block py-1.5 hover:underline">
+                        {{ child.label }}
+                      </a>
+                    }
                   </li>
                 }
               </ul>
@@ -169,12 +177,21 @@
         <ul class="mt-9 grid md:grid-cols-4 gap-x-5">
           @for (child of item.items; track child.url) {
             <li>
-              <a
-                [href]="child.url"
-                class="block py-2 text-header-menu-link font-bold hover:underline"
-              >
-                {{ child.label }}
-              </a>
+              @if (child.inApp) {
+                <a
+                  [routerLink]="child.url"
+                  class="block py-2 text-header-menu-link font-bold hover:underline"
+                >
+                  {{ child.label }}
+                </a>
+              } @else {
+                <a
+                  [href]="child.url"
+                  class="block py-2 text-header-menu-link font-bold hover:underline"
+                >
+                  {{ child.label }}
+                </a>
+              }
             </li>
           }
         </ul>

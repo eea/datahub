@@ -1,8 +1,11 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Router } from '@angular/router';
 import { ImageTile } from '@geocat/frontend-library';
 import { TranslatePipe } from '@ngx-translate/core';
 
 import { EeaTopicsSearch } from '../eea-topics-search';
+import { COPERNICUS_DATA, featuredDataUrl, STATISTICAL_DATA } from '../featured-data';
+import { opensInPlace } from '../opens-in-place';
 
 interface TopicTile {
   key: string;
@@ -12,7 +15,6 @@ interface TopicTile {
 }
 
 const AT_A_GLANCE = 'https://www.eea.europa.eu/en/topics/at-a-glance';
-const DATAHUB = 'https://www.eea.europa.eu/en/datahub';
 
 const tileImage = (name: string) => `images/at-a-glance/${name}.jpg`;
 
@@ -83,12 +85,12 @@ const TOPIC_TILES: readonly TopicTile[] = [
   ]),
   {
     key: 'find.landing.atAGlance.topics.copernicus',
-    url: `${DATAHUB}/featured-data/copernicus-data`,
+    url: featuredDataUrl(COPERNICUS_DATA),
     image: tileImage('copernicus-data'),
   },
   {
     key: 'find.landing.atAGlance.topics.statisticalData',
-    url: `${DATAHUB}/featured-data/statistical-data`,
+    url: featuredDataUrl(STATISTICAL_DATA),
     image: tileImage('statistical-data'),
   },
 ];
@@ -101,10 +103,16 @@ const TOPIC_TILES: readonly TopicTile[] = [
 })
 export class TopicTiles {
   private readonly eeaTopicsSearch = inject(EeaTopicsSearch);
+  private readonly router = inject(Router);
 
   protected readonly tiles = TOPIC_TILES;
 
   protected open(event: MouseEvent, tile: TopicTile): void {
-    if (tile.eeaTopics) this.eeaTopicsSearch.open(event, tile.eeaTopics);
+    if (tile.eeaTopics) {
+      this.eeaTopicsSearch.open(event, tile.eeaTopics);
+    } else if (opensInPlace(event)) {
+      event.preventDefault();
+      this.router.navigateByUrl(tile.url);
+    }
   }
 }

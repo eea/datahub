@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { RECORD_SLUG } from '@geocat/frontend-library';
+import { COPERNICUS_DATA, featuredDataRoute, STATISTICAL_DATA } from './featured-data';
 import { Landing } from './pages/landing/landing';
 
 export const routes: Routes = [
@@ -34,6 +35,8 @@ export const routes: Routes = [
         (m) => m.AccessibilityStatement,
       ),
   },
+  featuredDataRoute(COPERNICUS_DATA),
+  featuredDataRoute(STATISTICAL_DATA),
   {
     path: '**',
     redirectTo: 'home',

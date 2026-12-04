@@ -3,11 +3,18 @@
 
   <div class="bg-primary">
     <div
-      class="max-w-7xl mx-auto px-6 pt-16 pb-10 flex flex-wrap items-end justify-between gap-x-6"
+      class="max-w-7xl mx-auto px-6 pt-16 pb-10 flex flex-wrap items-end justify-between gap-x-6 gap-y-4"
     >
-      <p class="text-h1 text-primary-contrast">
-        {{ 'find.appName' | translate }}
-      </p>
+      @if (featuredData; as page) {
+        <div class="max-w-210 text-primary-contrast">
+          <h1 class="text-h1">{{ page.titleKey | translate }}</h1>
+          <p class="mt-4 text-lead">{{ page.descriptionKey | translate }}</p>
+        </div>
+      } @else {
+        <p class="text-h1 text-primary-contrast">
+          {{ 'find.appName' | translate }}
+        </p>
+      }
       <app-share />
     </div>
   </div>
