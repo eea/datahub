@@ -1,4 +1,4 @@
-import { provideHttpClient, withInterceptors, withXhr } from '@angular/common/http';
+import { provideHttpClient, withXhr } from '@angular/common/http';
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { provideRouter } from '@angular/router';
@@ -14,7 +14,6 @@ import { provideTranslateService } from '@ngx-translate/core';
 import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
 import { provideOptimus } from '@openng/optimus-ui/config';
 
-import { environment } from '../environments/environment';
 import { routes } from './app.routes';
 import AppTheme from './app.theme';
 import { SEARCH_FILTERS_LIST } from './search-filters';
@@ -25,7 +24,7 @@ export const appConfig = (geonetworkApiUrl: string, collectionId: string): Appli
     provideBrowserGlobalErrorListeners(),
     provideRouter(routes),
     provideAnimationsAsync(),
-    provideHttpClient(withXhr(), withInterceptors(environment.httpInterceptors)),
+    provideHttpClient(withXhr()),
     provideApi(geonetworkApiUrl),
     { provide: COLLECTION_ID, useValue: collectionId },
     { provide: SEARCH_SCOPE, useValue: { resourceType: ['series'] } },
