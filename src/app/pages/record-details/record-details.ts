@@ -1,5 +1,6 @@
-import { DatePipe } from '@angular/common';
+import { DatePipe, ViewportScroller } from '@angular/common';
 import {
+  afterNextRender,
   ChangeDetectionStrategy,
   Component,
   computed,
@@ -58,6 +59,7 @@ interface RecordDates {
 })
 export class RecordDetails {
   private activatedRoute: ActivatedRoute = inject(ActivatedRoute);
+  private readonly scroller = inject(ViewportScroller);
   recordUuid = signal('');
   recordService = inject(RecordService);
   private collectionId = inject(COLLECTION_ID);
@@ -72,6 +74,7 @@ export class RecordDetails {
   constructor() {
     this.activatedRoute.params.subscribe((params) => this.recordUuid.set(params['uuid']));
     addRecordJsonLd(this.recordUuid);
+    afterNextRender(() => this.scroller.scrollToPosition([0, 0]));
   }
 
   recordResource = rxResource({
