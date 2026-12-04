@@ -157,20 +157,26 @@ describe('routes', () => {
   );
 
   it.each([
-    ['/featured-data/copernicus-data', 'copernicus-series'],
-    ['/featured-data/statistical-data', 'eea-statistical-data'],
-    ['/search', 'main'],
-  ])('lists the series of %s from the collection %s', async (url, collection) => {
-    await loadPage(url);
+    ['/featured-data/copernicus-data', 'main', 32],
+    ['/featured-data/statistical-data', 'eea-statistical-data', 0],
+    ['/search', 'main', 0],
+  ])(
+    'lists the series of %s from the collection %s, narrowed to %i records',
+    async (url, collection, records) => {
+      await loadPage(url);
 
-    const requests = searchRequests();
+      const requests = searchRequests();
 
-    expect(requests.length).toBeGreaterThan(0);
-    expect(requests.map((request) => request.collection)).toEqual(requests.map(() => collection));
-    expect(requests.map((request) => request.filter)).toEqual(
-      requests.map(() => expect.stringContaining("resourceType = 'series'")),
-    );
-  });
+      expect(requests.length).toBeGreaterThan(0);
+      expect(requests.map((request) => request.collection)).toEqual(requests.map(() => collection));
+      expect(requests.map((request) => request.filter)).toEqual(
+        requests.map(() => expect.stringContaining("resourceType = 'series'")),
+      );
+      expect(requests.map((request) => request.filter?.match(/\bid = '/g)?.length ?? 0)).toEqual(
+        requests.map(() => records),
+      );
+    },
+  );
 
   it("leaves the search page's filters off a featured data page", async () => {
     TestBed.inject(SearchStateService).setFilter('eeaTopics', {

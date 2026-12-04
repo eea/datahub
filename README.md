@@ -107,7 +107,7 @@ The landing page's At a glance tiles are a fixed list in `src/app/topic-tiles/to
 
 ## Featured Data Pages
 
-`/featured-data/copernicus-data` and `/featured-data/statistical-data` show the search page for one catalogue collection each, `copernicus-series` and `eea-statistical-data`, with the page's title and description from the `find.featuredData` translations. The list is in `src/app/featured-data.ts`. Each page keeps its own search, apart from `/search`.
+`/featured-data/copernicus-data` and `/featured-data/statistical-data` show the search page for a set of series, with the page's title and description from the `find.featuredData` translations. Statistical data reads the catalogue's `eea-statistical-data` collection. Copernicus data lists the series in `src/app/copernicus-series.ts` until the catalogue has a collection for them (GeoCat/frontend#297). The pages are set in `src/app/featured-data.ts`, and each keeps its own search, apart from `/search`.
 
 ## Docker Image
 
