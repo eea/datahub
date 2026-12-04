@@ -184,11 +184,9 @@
         "format": "Beschikbare formaten",
         "gemetKeywords": "GEMET-trefwoorden",
         "includeArchived": "Gearchiveerde inhoud tonen",
-        "organization": "Organisaties",
         "period": "Gepubliceerd",
         "reportingObligations": "Rapportageverplichtingen",
         "scales": "Schalen",
-        "spatialRepresentationType": "Type ruimtelijke representatie",
         "timeCoverage": "Tijdsdekking"
       },
       "loadFailed": "Kan de zoekresultaten niet laden. Probeer het opnieuw.",

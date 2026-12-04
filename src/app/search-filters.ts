@@ -35,20 +35,6 @@ export const SEARCH_FILTERS_LIST: readonly SearchFilter[] = [
     label: (value) => value.charAt(0).toUpperCase() + value.slice(1),
   },
   {
-    kind: 'terms',
-    key: 'organization',
-    labelKey: 'find.searchResults.filters.organization',
-    field: 'orgForResource',
-    placement: 'more',
-  },
-  {
-    kind: 'terms',
-    key: 'spatialRepresentationType',
-    labelKey: 'find.searchResults.filters.spatialRepresentationType',
-    field: 'spatialRepresentationType',
-    placement: 'more',
-  },
-  {
     kind: 'choices',
     key: 'scales',
     labelKey: 'find.searchResults.filters.scales',
