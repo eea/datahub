@@ -54,6 +54,16 @@
       "search": "Search",
       "selectLanguage": "Select language"
     },
+    "featuredData": {
+      "copernicusData": {
+        "title": "Copernicus data",
+        "description": "Copernicus is the European Union's Earth observation programme, looking at our planet and its environment to benefit all European citizens. It offers information services that draw from satellite Earth Observation and in-situ (non-space) data."
+      },
+      "statisticalData": {
+        "title": "Statistical data",
+        "description": "Statistical data includes sustainable development goal indicators."
+      }
+    },
     "footer": {
       "eionetLogo": "European Environment Information and Observation Network (Eionet)",
       "informationSystems": "Explore our environmental information systems",

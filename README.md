@@ -99,11 +99,15 @@ The production build uses `/catalogue`, the GeoNetwork 5 context path in the `sd
 
 ## EEA Website Content
 
-The header navigation and the footer links are lists kept in `src/app/eea-website/eea-website-links.ts`. They copy the EEA Datahub's links from `https://www.eea.europa.eu/++api++/en/datahub/@navigation` and `.../datahub/@actions`, and the app never calls the EEA website for them. When EEA changes those links, update the lists.
+The header navigation and the footer links are lists kept in `src/app/eea-website/eea-website-links.ts`. They copy the EEA Datahub's links from `https://www.eea.europa.eu/++api++/en/datahub/@navigation` and `.../datahub/@actions`, and the app never calls the EEA website for them. When EEA changes those links, update the lists. Copernicus data and Statistical data under Featured data are the exception: they open the Datahub's own pages.
 
 The labels come from the `find.header.navigation` and `find.footer.links` translations, keyed by the page name or link id. A link added to the lists shows its English name until it gets a translation. The header leaves out the EEA Datahub About page, which EEA asked to drop.
 
-The landing page's At a glance tiles are a fixed list in `src/app/topic-tiles/topic-tiles.ts`. The five topic tiles open the Datahub results for their EEA topics, and Copernicus and Statistical data open the EEA Datahub's featured data pages. The tiles show copies of the matching EEA website pages' images from `public/images/at-a-glance`, and their labels come from the `find.landing.atAGlance.topics` translations.
+The landing page's At a glance tiles are a fixed list in `src/app/topic-tiles/topic-tiles.ts`. The five topic tiles open the Datahub results for their EEA topics, and Copernicus and Statistical data open the Datahub's featured data pages. The tiles show copies of the matching EEA website pages' images from `public/images/at-a-glance`, and their labels come from the `find.landing.atAGlance.topics` translations.
+
+## Featured Data Pages
+
+`/featured-data/copernicus-data` and `/featured-data/statistical-data` show the search page for a set of series, with the page's title and description from the `find.featuredData` translations. Statistical data reads the catalogue's `eea-statistical-data` collection. Copernicus data lists the series in `src/app/copernicus-series.ts` until the catalogue has a collection for them (GeoCat/frontend#297). The pages are set in `src/app/featured-data.ts`, and each keeps its own search, apart from `/search`.
 
 ## Docker Image
 

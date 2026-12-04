@@ -76,7 +76,11 @@ export class Header {
       .map((item) => ({
         label: this.label(item),
         url: item['@id'],
-        items: (item.items ?? []).map((child) => ({ label: this.label(child), url: child['@id'] })),
+        items: (item.items ?? []).map((child) => ({
+          label: this.label(child),
+          url: child['@id'],
+          inApp: child['@id'].startsWith('/'),
+        })),
       })),
   );
 

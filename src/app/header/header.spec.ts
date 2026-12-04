@@ -1,6 +1,6 @@
 import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
 import { provideTranslateService, TranslateService } from '@ngx-translate/core';
 
 import { EEA_WEBSITE_NAVIGATION, EeaWebsiteLinks } from '../eea-website/eea-website-links';
@@ -100,17 +100,48 @@ describe('Header', () => {
     expect(navigationTexts(render())).toEqual(['Our featured data', 'Our data policy', 'Our news']);
   });
 
-  it('opens a panel with the Featured data overview and its pages', async () => {
+  it('opens a panel with the Featured data overview and the Datahub pages for its data', async () => {
     const fixture = render();
 
     await click(fixture, featuredDataButton(fixture));
 
     expect(menuLinks(fixture)).toEqual([
       'https://www.eea.europa.eu/en/datahub/featured-data',
-      'https://www.eea.europa.eu/en/datahub/featured-data/copernicus-data',
-      'https://www.eea.europa.eu/en/datahub/featured-data/statistical-data',
+      '/featured-data/copernicus-data',
+      '/featured-data/statistical-data',
     ]);
   });
+
+  it.each([
+    ['the Featured data panel', featuredDataButton, '#header-menu'],
+    ['the tablet menu', tabletMenuButton, '#header-tablet-menu'],
+  ])(
+    'opens Copernicus data and Statistical data from %s without reloading the app',
+    async (_, button, menu) => {
+      const fixture = render();
+      const navigateByUrl = vi
+        .spyOn(TestBed.inject(Router), 'navigateByUrl')
+        .mockResolvedValue(true);
+      await click(fixture, button(fixture));
+      const links = Array.from<HTMLAnchorElement>(
+        fixture.nativeElement.querySelectorAll(`${menu} a`),
+      ).filter((link) =>
+        ['Copernicus data', 'Statistical data'].includes(link.textContent!.trim()),
+      );
+
+      const events = links.map((link) => {
+        const event = new MouseEvent('click', { bubbles: true, cancelable: true, button: 0 });
+        link.dispatchEvent(event);
+        return event;
+      });
+
+      expect(events.map((event) => event.defaultPrevented)).toEqual([true, true]);
+      expect(navigateByUrl.mock.calls.map(([url]) => url.toString())).toEqual([
+        '/featured-data/copernicus-data',
+        '/featured-data/statistical-data',
+      ]);
+    },
+  );
 
   it('closes the Featured data panel on Escape', async () => {
     const fixture = render();
@@ -133,8 +164,8 @@ describe('Header', () => {
     expect(button.getAttribute('aria-expanded')).toBe('true');
     expect(tabletMenuLinks(fixture)).toEqual([
       'Our featured data https://www.eea.europa.eu/en/datahub/featured-data',
-      'Copernicus data https://www.eea.europa.eu/en/datahub/featured-data/copernicus-data',
-      'Statistical data https://www.eea.europa.eu/en/datahub/featured-data/statistical-data',
+      'Copernicus data /featured-data/copernicus-data',
+      'Statistical data /featured-data/statistical-data',
       'Our data policy https://www.eea.europa.eu/en/datahub/eea-data-policy',
     ]);
   });
