@@ -84,7 +84,33 @@ describe('DatasetFiles', () => {
 
     expect(all(fixture, 'dataset-files-loading')).toHaveLength(1);
     expect(all(fixture, 'dataset-files')).toHaveLength(0);
-    expect(all(fixture, 'dataset-download')).toHaveLength(0);
+  });
+
+  it('shows the download links while the files load', async () => {
+    files.mockReturnValue(new Subject<DatasetFile[]>());
+
+    const fixture = TestBed.createComponent(DatasetFiles);
+    fixture.componentRef.setInput('dataset', dataset);
+    fixture.detectChanges();
+
+    expect(texts(fixture, 'dataset-download')).toEqual(['Direct download']);
+    expect(all(fixture, 'dataset-download-heading')).toHaveLength(0);
+  });
+
+  it('keeps the download links in place when the files arrive', async () => {
+    const response = new Subject<DatasetFile[]>();
+    files.mockReturnValue(response);
+    const fixture = TestBed.createComponent(DatasetFiles);
+    fixture.componentRef.setInput('dataset', dataset);
+    fixture.detectChanges();
+    const [link] = all(fixture, 'dataset-download');
+
+    response.next([file('README.md')]);
+    response.complete();
+    await fixture.whenStable();
+
+    expect(texts(fixture, 'dataset-file')).toEqual(['README.md']);
+    expect(all(fixture, 'dataset-download')).toEqual([link]);
   });
 
   it('lists folders collapsed with their file count, then the files', async () => {
