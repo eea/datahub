@@ -52,14 +52,7 @@ describe('SEARCH_FILTERS_LIST', () => {
       (filter) => 'placement' in filter && filter.placement === 'more',
     ).map((filter) => filter.key);
 
-    expect(more).toEqual([
-      'format',
-      'gemetKeywords',
-      'organization',
-      'spatialRepresentationType',
-      'scales',
-      'timeCoverage',
-    ]);
+    expect(more).toEqual(['format', 'gemetKeywords', 'scales', 'timeCoverage']);
   });
 
   it('starts each GEMET keyword with a capital, as the catalogue sends them in lower case', () => {

@@ -259,11 +259,9 @@
         "format": "Available formats",
         "gemetKeywords": "GEMET keywords",
         "includeArchived": "Include archived content",
-        "organization": "Organisations",
         "period": "Published",
         "reportingObligations": "Reporting obligations",
         "scales": "Scales",
-        "spatialRepresentationType": "Spatial representation type",
         "timeCoverage": "Time coverage"
       },
       "loadFailed": "Could not load search results. Please try again.",
