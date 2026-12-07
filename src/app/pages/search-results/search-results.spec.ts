@@ -136,6 +136,51 @@ describe('SearchResults', () => {
     expect(scrollToPosition).toHaveBeenCalledExactlyOnceWith([0, 0]);
   });
 
+  it.each([
+    ['Next', 'Next'],
+    ['a page number', '4'],
+  ])('opens the page of results that %s leads to at the top', (_name, label) => {
+    const fixture = render();
+    const scrollToPosition = vi.spyOn(TestBed.inject(ViewportScroller), 'scrollToPosition');
+    const button = [...fixture.nativeElement.querySelectorAll('button')].find(
+      (candidate: HTMLButtonElement) => candidate.textContent?.trim() === label,
+    );
+
+    button.click();
+
+    expect(scrollToPosition).toHaveBeenCalledExactlyOnceWith([0, 0]);
+  });
+
+  it('opens the previous page of results at the top', () => {
+    const fixture = render();
+    const buttons = (): HTMLButtonElement[] => [
+      ...fixture.nativeElement.querySelectorAll('button'),
+    ];
+    buttons()
+      .find((candidate) => candidate.textContent?.trim() === 'Next')
+      ?.click();
+    fixture.detectChanges();
+    const scrollToPosition = vi.spyOn(TestBed.inject(ViewportScroller), 'scrollToPosition');
+
+    buttons()
+      .find((candidate) => candidate.textContent?.trim() === 'Previous')
+      ?.click();
+
+    expect(scrollToPosition).toHaveBeenCalledExactlyOnceWith([0, 0]);
+  });
+
+  it('stays where it is when the current page is clicked', () => {
+    const fixture = render();
+    const scrollToPosition = vi.spyOn(TestBed.inject(ViewportScroller), 'scrollToPosition');
+    const button = [...fixture.nativeElement.querySelectorAll('button')].find(
+      (candidate: HTMLButtonElement) => candidate.textContent?.trim() === '1',
+    );
+
+    button.click();
+
+    expect(scrollToPosition).not.toHaveBeenCalled();
+  });
+
   it('names the page after the Datahub, with no page title, when it lists every series', () => {
     const page: HTMLElement = render().nativeElement;
 

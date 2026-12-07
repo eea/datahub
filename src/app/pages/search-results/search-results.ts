@@ -116,6 +116,7 @@ export class SearchResults implements OnInit {
   protected goToPage(page: number): void {
     if (page < 1 || page > this.pageCount() || page === this.currentPage()) return;
     this.currentPage.set(page);
+    this.scroller.scrollToPosition([0, 0]);
     this.runSearch();
   }
 
