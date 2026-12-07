@@ -1,6 +1,4 @@
-import { ViewportScroller } from '@angular/common';
 import {
-  afterNextRender,
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
@@ -29,6 +27,7 @@ import { ActiveFiltersPanel } from '../../active-filters-panel/active-filters-pa
 import { DomainTree } from '../../domain-tree/domain-tree';
 import { Footer } from '../../footer/footer';
 import { Header } from '../../header/header';
+import { openAtTop } from '../../open-at-top';
 import { PopularRecords } from '../../popular-records/popular-records';
 import { Share } from '../../share/share';
 import { TopicTiles } from '../../topic-tiles/topic-tiles';
@@ -90,7 +89,6 @@ export class Landing implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
   private readonly recordsApi = inject(RecordsService);
   private readonly collectionId = inject(COLLECTION_ID);
-  private readonly scroller = inject(ViewportScroller);
 
   protected readonly isSignInModalOpen = signal(false);
   protected readonly signInError = signal('');
@@ -101,7 +99,7 @@ export class Landing implements OnInit {
   protected readonly stats = signal<{ value: string; labelKey: string }[]>([]);
 
   constructor() {
-    afterNextRender(() => this.scroller.scrollToPosition([0, 0]));
+    openAtTop();
   }
 
   ngOnInit(): void {

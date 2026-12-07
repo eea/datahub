@@ -1,6 +1,5 @@
-import { DatePipe, ViewportScroller } from '@angular/common';
+import { DatePipe } from '@angular/common';
 import {
-  afterNextRender,
   ChangeDetectionStrategy,
   Component,
   computed,
@@ -22,6 +21,7 @@ import { Observable, of } from 'rxjs';
 
 import { Footer } from '../../footer/footer';
 import { Header } from '../../header/header';
+import { openAtTop } from '../../open-at-top';
 import { RecordDatasets } from './record-datasets/record-datasets';
 import { RECORD_DATE_FORMAT } from './record-date-format';
 import { addRecordJsonLd } from './record-json-ld';
@@ -59,7 +59,6 @@ interface RecordDates {
 })
 export class RecordDetails {
   private activatedRoute: ActivatedRoute = inject(ActivatedRoute);
-  private readonly scroller = inject(ViewportScroller);
   recordUuid = signal('');
   recordService = inject(RecordService);
   private collectionId = inject(COLLECTION_ID);
@@ -74,7 +73,7 @@ export class RecordDetails {
   constructor() {
     this.activatedRoute.params.subscribe((params) => this.recordUuid.set(params['uuid']));
     addRecordJsonLd(this.recordUuid);
-    afterNextRender(() => this.scroller.scrollToPosition([0, 0]));
+    openAtTop();
   }
 
   recordResource = rxResource({

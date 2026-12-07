@@ -1,6 +1,5 @@
 import { ViewportScroller } from '@angular/common';
 import {
-  afterNextRender,
   ChangeDetectionStrategy,
   Component,
   computed,
@@ -26,6 +25,7 @@ import { ActiveFiltersPanel } from '../../active-filters-panel/active-filters-pa
 import { FEATURED_DATA } from '../../featured-data';
 import { Footer } from '../../footer/footer';
 import { Header } from '../../header/header';
+import { openAtTop } from '../../open-at-top';
 import { Share } from '../../share/share';
 import { ResultCard } from './result-card/result-card';
 
@@ -75,7 +75,7 @@ export class SearchResults implements OnInit {
   });
 
   constructor() {
-    afterNextRender(() => this.scroller.scrollToPosition([0, 0]));
+    openAtTop();
     this.searches
       .pipe(
         switchMap((params) => this.searchService.search(params)),
