@@ -1,5 +1,10 @@
 @if (filesResource.isLoading()) {
-  <p-skeleton height="2.75rem" class="block mb-9" data-testid="dataset-files-loading" />
+  <p-skeleton
+    height="2.75rem"
+    class="block"
+    [class]="dataset().downloads.length ? 'mb-4.5' : 'mb-9'"
+    data-testid="dataset-files-loading"
+  />
 } @else if (nodes().length) {
   <p-treetable
     class="block text-paragraph"
@@ -104,7 +109,7 @@
   </h3>
 }
 
-@if (!filesResource.isLoading() && dataset().downloads.length && (tableOpen() || !nodes().length)) {
+@if (dataset().downloads.length && (tableOpen() || !nodes().length)) {
   <ul class="flex flex-col gap-3 mb-9">
     @for (link of dataset().downloads; track link.href) {
       <li>
