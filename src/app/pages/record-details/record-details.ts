@@ -21,6 +21,7 @@ import { Observable, of } from 'rxjs';
 
 import { Footer } from '../../footer/footer';
 import { Header } from '../../header/header';
+import { openAtTop } from '../../open-at-top';
 import { RecordDatasets } from './record-datasets/record-datasets';
 import { RECORD_DATE_FORMAT } from './record-date-format';
 import { addRecordJsonLd } from './record-json-ld';
@@ -72,6 +73,7 @@ export class RecordDetails {
   constructor() {
     this.activatedRoute.params.subscribe((params) => this.recordUuid.set(params['uuid']));
     addRecordJsonLd(this.recordUuid);
+    openAtTop();
   }
 
   recordResource = rxResource({

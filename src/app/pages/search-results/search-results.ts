@@ -1,3 +1,4 @@
+import { ViewportScroller } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -24,6 +25,7 @@ import { ActiveFiltersPanel } from '../../active-filters-panel/active-filters-pa
 import { FEATURED_DATA } from '../../featured-data';
 import { Footer } from '../../footer/footer';
 import { Header } from '../../header/header';
+import { openAtTop } from '../../open-at-top';
 import { Share } from '../../share/share';
 import { ResultCard } from './result-card/result-card';
 
@@ -50,6 +52,7 @@ export class SearchResults implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly searchService = inject(SearchService);
   private readonly searchState = inject(SearchStateService);
+  private readonly scroller = inject(ViewportScroller);
   private readonly searches = new Subject<SearchParams>();
 
   protected readonly featuredData = inject(FEATURED_DATA, { optional: true });
@@ -72,6 +75,7 @@ export class SearchResults implements OnInit {
   });
 
   constructor() {
+    openAtTop();
     this.searches
       .pipe(
         switchMap((params) => this.searchService.search(params)),
@@ -112,6 +116,7 @@ export class SearchResults implements OnInit {
   protected goToPage(page: number): void {
     if (page < 1 || page > this.pageCount() || page === this.currentPage()) return;
     this.currentPage.set(page);
+    this.scroller.scrollToPosition([0, 0]);
     this.runSearch();
   }
 
