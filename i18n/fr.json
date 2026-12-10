@@ -185,11 +185,9 @@
         "format": "Formats disponibles",
         "gemetKeywords": "Mots-clés GEMET",
         "includeArchived": "Inclure le contenu archivé",
-        "organization": "Organisations",
         "period": "Publié",
         "reportingObligations": "Obligations de rapportage",
         "scales": "Échelles",
-        "spatialRepresentationType": "Type de représentation spatiale",
         "timeCoverage": "Couverture temporelle"
       },
       "loadFailed": "Impossible de charger les résultats de recherche. Veuillez réessayer.",
