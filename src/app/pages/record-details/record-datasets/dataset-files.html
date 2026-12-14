@@ -1,3 +1,9 @@
+<span class="sr-only" aria-live="polite" data-testid="dataset-files-status">
+  @if (filesResource.isLoading()) {
+    {{ 'find.recordDetails.datasets.files.loading' | translate }}
+  }
+</span>
+
 @if (filesResource.isLoading()) {
   <p-skeleton
     height="2.75rem"
