@@ -27,11 +27,11 @@ describe('openAtTop', () => {
     return scrollToPosition;
   };
 
-  it('scrolls a page opened from a link to the top', () => {
+  it('scrolls a page opened from a link or the address bar to the top', () => {
     expect(open('imperative')).toHaveBeenCalledExactlyOnceWith([0, 0]);
   });
 
-  it('scrolls a page opened from the address bar to the top', () => {
+  it('scrolls to the top when the page is created outside a navigation', () => {
     expect(open()).toHaveBeenCalledExactlyOnceWith([0, 0]);
   });
 
