@@ -183,6 +183,7 @@
         "files": {
           "download": "Download",
           "fileCount": "{{count}} files",
+          "loading": "Loading files…",
           "modified": "Modified",
           "oneFile": "1 file",
           "size": "Size"
