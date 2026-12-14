@@ -27,6 +27,7 @@ import { ActiveFiltersPanel } from '../../active-filters-panel/active-filters-pa
 import { DomainTree } from '../../domain-tree/domain-tree';
 import { Footer } from '../../footer/footer';
 import { Header } from '../../header/header';
+import { openAtTop } from '../../open-at-top';
 import { PopularRecords } from '../../popular-records/popular-records';
 import { Share } from '../../share/share';
 import { TopicTiles } from '../../topic-tiles/topic-tiles';
@@ -96,6 +97,10 @@ export class Landing implements OnInit {
   protected signInPassword = '';
 
   protected readonly stats = signal<{ value: string; labelKey: string }[]>([]);
+
+  constructor() {
+    openAtTop();
+  }
 
   ngOnInit(): void {
     this.refreshFacets();

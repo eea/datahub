@@ -1,3 +1,4 @@
+import { ViewportScroller } from '@angular/common';
 import { provideHttpClient } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
@@ -135,5 +136,13 @@ describe('Landing', () => {
     fixture.detectChanges();
 
     expect(fixture.nativeElement.textContent).toContain(translations.find.landing.intro);
+  });
+
+  it('opens at the top, wherever the page before it was scrolled to', () => {
+    const scrollToPosition = vi.spyOn(TestBed.inject(ViewportScroller), 'scrollToPosition');
+
+    TestBed.createComponent(Landing).detectChanges();
+
+    expect(scrollToPosition).toHaveBeenCalledExactlyOnceWith([0, 0]);
   });
 });
