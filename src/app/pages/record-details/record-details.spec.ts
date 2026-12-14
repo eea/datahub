@@ -1,3 +1,4 @@
+import { ViewportScroller } from '@angular/common';
 import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, Params, provideRouter } from '@angular/router';
@@ -219,5 +220,13 @@ describe('RecordDetails', () => {
     const fixture = await render();
 
     expect(byTestId(fixture, 'more-information')).not.toBeNull();
+  });
+
+  it('opens at the top, wherever the page before it was scrolled to', async () => {
+    const scrollToPosition = vi.spyOn(TestBed.inject(ViewportScroller), 'scrollToPosition');
+
+    await render();
+
+    expect(scrollToPosition).toHaveBeenCalledExactlyOnceWith([0, 0]);
   });
 });

@@ -7,7 +7,7 @@ import {
   input,
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 
 import { Footer } from '../footer/footer';
 import { Header } from '../header/header';
@@ -24,12 +24,14 @@ export class TextPage {
   private readonly fragment = toSignal(inject(ActivatedRoute).fragment);
   private readonly scroller = inject(ViewportScroller);
 
+  private readonly backOrForward = inject(Router).currentNavigation()?.trigger === 'popstate';
+
   constructor() {
     afterRenderEffect(() => {
       const fragment = this.fragment();
       if (fragment) {
         this.scroller.scrollToAnchor(fragment);
-      } else {
+      } else if (!this.backOrForward) {
         this.scroller.scrollToPosition([0, 0]);
       }
     });
