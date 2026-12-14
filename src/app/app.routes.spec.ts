@@ -104,6 +104,26 @@ describe('routes', () => {
     expect(scrollToPosition).toHaveBeenLastCalledWith([0, 0]);
   });
 
+  it('leaves the scroll position to the browser on Back to the other page', async () => {
+    const harness = await openPage('/en/accessibility');
+    await click(
+      harness,
+      linkByText(harness.routeNativeElement as HTMLElement, 'Privacy statement'),
+    );
+    TestBed.inject(Router).setUpLocationChangeListener();
+    const scrollToPosition = vi.spyOn(TestBed.inject(ViewportScroller), 'scrollToPosition');
+
+    TestBed.inject(Location).back();
+    await new Promise((resolve) => setTimeout(resolve));
+    await harness.fixture.whenStable();
+
+    expect(TestBed.inject(Router).url).toBe('/en/accessibility');
+    expect(harness.routeNativeElement?.querySelector('h1')?.textContent?.trim()).toBe(
+      'Accessibility statement',
+    );
+    expect(scrollToPosition).not.toHaveBeenCalled();
+  });
+
   it.each([
     ['/en/privacy/', '2', '/en/privacy#fn2', 'fn2'],
     ['/en/privacy/', '3', '/en/privacy#fn3', 'fn3'],
