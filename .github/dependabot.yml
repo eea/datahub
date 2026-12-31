@@ -15,9 +15,39 @@ updates:
       optimus:
         patterns:
           - '@openng/*'
-      ngrx:
+      styles:
         patterns:
-          - '@ngrx/*'
+          - 'postcss'
+          - 'tailwindcss'
+          - '@tailwindcss/*'
+        update-types:
+          - 'minor'
+          - 'patch'
+      formatting:
+        patterns:
+          - 'prettier'
+          - 'prettier-plugin-*'
+          - 'lint-staged'
+          - 'husky'
+          - '@commitlint/*'
+        update-types:
+          - 'minor'
+          - 'patch'
+      testing:
+        patterns:
+          - 'karma'
+          - 'karma-*'
+          - 'jasmine-core'
+          - '@types/jasmine'
+          - 'ng-mocks'
+          - '@testing-library/*'
+          - 'cypress'
+          - 'start-server-and-test'
+          - 'vitest'
+          - 'jsdom'
+        update-types:
+          - 'minor'
+          - 'patch'
 
   - package-ecosystem: github-actions
     directory: /
@@ -25,3 +55,13 @@ updates:
       interval: weekly
       day: monday
     open-pull-requests-limit: 5
+
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    ignore:
+      - dependency-name: 'node'
+        update-types:
+          - 'version-update:semver-major'
